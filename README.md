@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.svg" width="128" height="128" alt="Sprzątacz icon">
+  <img src="assets/icon.svg" width="128" height="128" alt="SweepIT icon">
 </p>
 
-<h1 align="center">Sprzątacz</h1>
+<h1 align="center">SweepIT</h1>
 
 <p align="center">
   <b>Your Downloads folder, finally tidy.</b><br>
@@ -11,14 +11,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SmileyyPK/Sprzatacz/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/Sprzatacz?label=release&color=ff2a3d" alt="Latest release"></a>
+  <a href="https://github.com/SmileyyPK/SweepIT/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/SweepIT?label=release&color=ff2a3d" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%2B%20Intel-111?logo=apple" alt="macOS">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/watchdog-background%20mode-4CAF50" alt="watchdog">
   <img src="https://img.shields.io/badge/send2trash-trash-ff2a3d" alt="send2trash">
   <img src="https://img.shields.io/badge/internet-not%20needed-2ea043" alt="Works offline">
-  <a href="https://github.com/SmileyyPK/Sprzatacz/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/Sprzatacz/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/SmileyyPK/SweepIT/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/SweepIT/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
@@ -35,7 +35,7 @@
 | **01 Folders** | Pick the folders to clean: **Downloads** by default, and with **Add folder…** e.g. your **Desktop** too. |
 | **02 Rules** | Installers to the Trash after 7 / 14 / 30 / 90 days, duplicates to the Trash, photos in `Year/Month` and **custom rules**. |
 | **03 Preview** | You see **exactly** where each file goes and what goes to the Trash. Nothing changes yet. |
-| **Clean up** | After you confirm, Sprzątacz does exactly what the preview showed. |
+| **Clean up** | After you confirm, SweepIT does exactly what the preview showed. |
 | **Undo** | One click moves every file back and removes the empty folders that were created. |
 
 Nothing is gone for good: removed files go to the **Trash**, every cleanup is logged and can be undone, and files
@@ -98,18 +98,18 @@ Downloads/
 The folder names on disk stay as they are in every language (`Zdjecia` = Photos, `Instalatory` = Installers,
 `Archiwa` = Archives, `Dokumenty` = Documents, `Wideo` = Video, `Muzyka` = Music, `Nieznane` = Other), so existing
 folders keep working after switching the language. In English the preview shows both, e.g. `Photos · Zdjecia/`.
-The list of categories is easy to change in [`sprzatacz/categories.py`](sprzatacz/categories.py).
+The list of categories is easy to change in [`sweepit/categories.py`](sweepit/categories.py).
 
 ## 📥 Download
 
-Ready-made versions, no Python needed, are in [Releases](https://github.com/SmileyyPK/Sprzatacz/releases/latest)
+Ready-made versions, no Python needed, are in [Releases](https://github.com/SmileyyPK/SweepIT/releases/latest)
 and on [smileyypk.github.io](https://smileyypk.github.io):
 
 | System | File |
 |---|---|
-| macOS – Apple Silicon (M1 and newer) | [Sprzatacz-macOS-AppleSilicon.zip](https://github.com/SmileyyPK/Sprzatacz/releases/latest/download/Sprzatacz-macOS-AppleSilicon.zip) |
-| macOS – Intel | [Sprzatacz-macOS-Intel.zip](https://github.com/SmileyyPK/Sprzatacz/releases/latest/download/Sprzatacz-macOS-Intel.zip) |
-| Windows 10 and 11 | [Sprzatacz-Windows.exe](https://github.com/SmileyyPK/Sprzatacz/releases/latest/download/Sprzatacz-Windows.exe) |
+| macOS – Apple Silicon (M1 and newer) | [SweepIT-macOS-AppleSilicon.zip](https://github.com/SmileyyPK/SweepIT/releases/latest/download/SweepIT-macOS-AppleSilicon.zip) |
+| macOS – Intel | [SweepIT-macOS-Intel.zip](https://github.com/SmileyyPK/SweepIT/releases/latest/download/SweepIT-macOS-Intel.zip) |
+| Windows 10 and 11 | [SweepIT-Windows.exe](https://github.com/SmileyyPK/SweepIT/releases/latest/download/SweepIT-Windows.exe) |
 
 ## First launch
 
@@ -117,7 +117,7 @@ and on [smileyypk.github.io](https://smileyypk.github.io):
    on macOS **System Settings → Privacy & Security → Open Anyway**, on Windows
    **More info → Run anyway**.
 2. **macOS may ask for access to the Downloads folder** (and to the Desktop, if you add it). Allow it, otherwise
-   Sprzątacz can't see the files.
+   SweepIT can't see the files.
 3. The window immediately shows a **preview** for the Downloads folder. Nothing changes until you click **Clean up**.
 
 ## How to use
@@ -182,8 +182,8 @@ The window remembers folders, rules, custom rules and the language in `settings.
 
 | System | Folder |
 |---|---|
-| macOS | `~/Library/Application Support/Sprzatacz/` |
-| Windows | `%APPDATA%\Sprzatacz\` |
+| macOS | `~/Library/Application Support/SweepIT/` |
+| Windows | `%APPDATA%\SweepIT\` |
 
 - **Language:** English (default) or Polski, in **02 Rules → Language**. It's applied right away and saved as
   `"language": "en"` / `"pl"`. Settings from older versions without this key start in English.
@@ -197,13 +197,13 @@ The window remembers folders, rules, custom rules and the language in `settings.
 ## Command line (advanced)
 
 ```bash
-python -m sprzatacz --dry-run                                  # first see what would happen
-python -m sprzatacz                                            # one-off cleanup of ~/Downloads
-python -m sprzatacz ~/Downloads ~/Desktop --duplicates         # two folders, duplicates to the Trash
-python -m sprzatacz --rule "invoice*.pdf=Documents/Invoices" --rule ".stl=3D Print"
-python -m sprzatacz --photos-by-date --days 14                 # Zdjecia/Year/Month, installers after 14 days
-python -m sprzatacz --undo                                     # undo the last cleanup
-python -m sprzatacz --watch                                    # run in the background (Ctrl+C stops)
+python -m sweepit --dry-run                                  # first see what would happen
+python -m sweepit                                            # one-off cleanup of ~/Downloads
+python -m sweepit ~/Downloads ~/Desktop --duplicates         # two folders, duplicates to the Trash
+python -m sweepit --rule "invoice*.pdf=Documents/Invoices" --rule ".stl=3D Print"
+python -m sweepit --photos-by-date --days 14                 # Zdjecia/Year/Month, installers after 14 days
+python -m sweepit --undo                                     # undo the last cleanup
+python -m sweepit --watch                                    # run in the background (Ctrl+C stops)
 ```
 
 | Option | Default | Meaning |
@@ -218,8 +218,8 @@ python -m sprzatacz --watch                                    # run in the back
 | `--watch` | – | watch the folders and clean up as files arrive |
 | `--dry-run` | – | only print the planned changes |
 
-The downloaded version takes the same options (e.g. `Sprzatacz.app/Contents/MacOS/Sprzatacz --dry-run` on macOS
-or `Sprzatacz-Windows.exe --dry-run`), and `--terminal` starts the terminal mode: a preview, the question
+The downloaded version takes the same options (e.g. `SweepIT.app/Contents/MacOS/SweepIT --dry-run` on macOS
+or `SweepIT-Windows.exe --dry-run`), and `--terminal` starts the terminal mode: a preview, the question
 "Clean up now? [y/N]" and optional background watching.
 
 ```
@@ -235,7 +235,7 @@ or `Sprzatacz-Windows.exe --dry-run`), and `--terminal` starts the terminal mode
 - 👯 **A duplicate means identical content** (size and SHA-256), not a similar name. Right before trashing, the files
   are compared again; if the copy has changed, it stays where it is.
 - 🔁 **Nothing is overwritten:** a taken name gets a number.
-- 📁 **Only the chosen folders.** Sprzątacz only touches files lying loose in them (not in subfolders).
+- 📁 **Only the chosen folders.** SweepIT only touches files lying loose in them (not in subfolders).
 - 🌐 **One connection: the update check.** A request to `api.github.com` for the latest release, with no data about
   your files. Without internet everything works normally. Turn off the automatic check with the environment variable
   `SMILEYY_NO_UPDATE_CHECK=1`.
@@ -244,7 +244,8 @@ or `Sprzatacz-Windows.exe --dry-run`), and `--terminal` starts the terminal mode
 
 | Problem | Solution |
 |---|---|
-| "No access to the folder" (macOS) | **System Settings → Privacy & Security → Files and Folders** → enable Sprzątacz for Downloads / Desktop. |
+| "No access to the folder" (macOS) | **System Settings → Privacy & Security → Files and Folders** → enable SweepIT for Downloads / Desktop. |
+| It used to be called Sprzątacz | Version 1.7.0 renamed the app to SweepIT. On first start it moves your settings and the undo log from the old `Sprzatacz` folder to `SweepIT`. After an in-app update the file may still be called `Sprzatacz.app` / `Sprzatacz-Windows.exe`; you can rename it. |
 | A file didn't go where I wanted | Check the order of the rules – the first match wins. Then click **Undo**. |
 | A photo went to the wrong month | Without an EXIF date (e.g. a screenshot, PNG, HEIC) the file's modification date counts. |
 | **Undo** is greyed out | The log is empty or **Watch in background** is on – turn watching off to undo. |
@@ -256,11 +257,11 @@ or `Sprzatacz-Windows.exe --dry-run`), and `--terminal` starts the terminal mode
 **Requirements:** Python 3.9+ with Tk.
 
 ```bash
-git clone https://github.com/SmileyyPK/Sprzatacz.git
-cd Sprzatacz
+git clone https://github.com/SmileyyPK/SweepIT.git
+cd SweepIT
 python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m sprzatacz.gui                              # the window
+python -m sweepit.gui                              # the window
 python -m unittest -v                                # tests
 ```
 
@@ -274,7 +275,7 @@ saved language, no missing keys, matching placeholders).
 ## Architecture
 
 ```
-sprzatacz/
+sweepit/
 ├── __main__.py     // command line (argparse)
 ├── i18n.py         // all texts in English and Polish, t() / tn() and the current language
 ├── categories.py   // extensions → subfolders
@@ -305,11 +306,11 @@ folders. Undo walks the list backwards.
 
 **Moving.** `shutil.move()` works across drives too. Paths are `pathlib.Path` objects.
 
-**Background mode.** `watchdog` (`Observer` and `FileSystemEventHandler`) gets an event about a new file. Sprzątacz
+**Background mode.** `watchdog` (`Observer` and `FileSystemEventHandler`) gets an event about a new file. SweepIT
 waits until the file stops growing, computes a plan just for it and runs it.
 
 **Updates.** `updates.py` fetches `releases/latest` from the GitHub API in a separate thread, compares the version
-number with the tag the app was built from and picks the file for your system. When run from source, Sprzątacz
+number with the tag the app was built from and picks the file for your system. When run from source, SweepIT
 only checks for updates after you click the version number.
 
 **Languages.** Every user-visible text lives in `i18n.py` (`STRINGS["en"]` and `STRINGS["pl"]`, with plural forms:
@@ -329,7 +330,7 @@ git push origin v1.4.0
 
 ## Uninstall
 
-Delete `Sprzatacz.app` from **Applications** or the `Sprzatacz-Windows.exe` file, then the folder with the settings
+Delete `SweepIT.app` from **Applications** or the `SweepIT-Windows.exe` file, then the folder with the settings
 and history (see [Settings](#settings)).
 
 ## License
