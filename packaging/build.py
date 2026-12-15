@@ -5,7 +5,7 @@ Użycie (z katalogu głównego repozytorium):
     python packaging/build.py                # platforma wykrywana automatycznie
     python packaging/build.py macOS-Intel    # własna nazwa platformy w nazwie pliku
 
-Wynik trafia do dist/upload/, np. Sprzatacz-macOS-AppleSilicon.zip albo Sprzatacz-Windows.exe.
+Wynik trafia do dist/upload/, np. SweepIT-macOS-AppleSilicon.zip albo SweepIT-Windows.exe.
 Na GitHubie robi to automatycznie workflow .github/workflows/release.yml
 po wypchnięciu tagu wersji, np. `git tag v1.0.1 && git push --tags`.
 """
@@ -21,21 +21,24 @@ import sys
 from pathlib import Path
 
 # --- ustawienia tej aplikacji ------------------------------------------------
-APP_NAME = "Sprzatacz"
+APP_NAME = "SweepIT"
+# Dawna nazwa (Sprzątacz, do wersji 1.6). Zainstalowane stare wersje szukają aktualizacji pod tą nazwą
+# pliku, więc wydanie dołącza też kopię z dawną nazwą. Usuń, gdy nikt nie używa już starych wersji.
+LEGACY_NAME = "Sprzatacz"
 ENTRY = "packaging/entry.py"
-BUNDLE_ID = "pl.smileyy.sprzatacz"
-WINDOWED = True           # okno aplikacji; tryb w terminalu: `Sprzatacz --terminal`
+BUNDLE_ID = "pl.smileyy.sweepit"
+WINDOWED = True           # okno aplikacji; tryb w terminalu: `SweepIT --terminal`
 MENU_BAR_APP = False      # macOS: bez ikony w Docku, tylko w pasku menu
 # Czcionki, ikony i motyw customtkintera muszą trafić do paczki (ścieżki bezwzględne, bo --specpath build).
-_ASSETS = Path(__file__).resolve().parent.parent / "sprzatacz" / "assets"
+_ASSETS = Path(__file__).resolve().parent.parent / "sweepit" / "assets"
 EXTRA_ARGS = ['--collect-data', 'customtkinter', '--collect-submodules', 'send2trash',
-              '--add-data', f'{_ASSETS}{os.pathsep}sprzatacz/assets']
+              '--add-data', f'{_ASSETS}{os.pathsep}sweepit/assets']
 MAC_ARGS = ['--hidden-import', 'watchdog.observers.fsevents']
 WIN_ARGS = ['--hidden-import', 'watchdog.observers.read_directory_changes']
 MAC_PLIST = {
-    "NSDownloadsFolderUsageDescription": "Sprzątacz porządkuje pliki w folderze Pobrane.",
-    "NSDesktopFolderUsageDescription": "Sprzątacz porządkuje pliki w wybranym folderze.",
-    "NSDocumentsFolderUsageDescription": "Sprzątacz porządkuje pliki w wybranym folderze.",
+    "NSDownloadsFolderUsageDescription": "SweepIT tidies up the files in your Downloads folder.",
+    "NSDesktopFolderUsageDescription": "SweepIT tidies up the files in the folder you picked.",
+    "NSDocumentsFolderUsageDescription": "SweepIT tidies up the files in the folder you picked.",
 }
 # -----------------------------------------------------------------------------
 
@@ -50,7 +53,7 @@ def version() -> str:
     ref = os.environ.get("GITHUB_REF_NAME", "")
     if ref.startswith("v"):
         return ref[1:]
-    match = re.search(r'__version__ = "([^"]+)"', (ROOT / "sprzatacz" / "__init__.py").read_text("utf-8"))
+    match = re.search(r'__version__ = "([^"]+)"', (ROOT / "sweepit" / "__init__.py").read_text("utf-8"))
     return match.group(1) if match else "1.0.0"
 
 
@@ -80,7 +83,7 @@ def main() -> None:
     shutil.rmtree(ROOT / "build", ignore_errors=True)
     UPLOAD.mkdir(parents=True)
     # wersja z tagu trafia do aplikacji (okno i sprawdzanie aktualizacji)
-    (ROOT / "sprzatacz" / "_build_version.py").write_text(f'VERSION = "{version()}"\n', encoding="utf-8")
+    (ROOT / "sweepit" / "_build_version.py").write_text(f'VERSION = "{version()}"\n', encoding="utf-8")
 
     args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
             "--name", APP_NAME, "--icon", ROOT / "packaging" / "icon.png",
@@ -120,6 +123,10 @@ def main() -> None:
         smoke_test(exe)
         out = UPLOAD / f"{APP_NAME}-{target}.exe"
         shutil.copy2(exe, out)
+    if LEGACY_NAME:
+        legacy = out.with_name(out.name.replace(APP_NAME, LEGACY_NAME, 1))
+        shutil.copy2(out, legacy)
+        print(f"Kopia dla starszych wersji: {legacy.name}")
     print(f"\nGotowe: {out}  ({out.stat().st_size / 1e6:.1f} MB)")
 
 
