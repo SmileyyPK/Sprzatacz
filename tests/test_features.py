@@ -10,13 +10,13 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sprzatacz.__main__ import main as cli_main
-from sprzatacz.cleaner import Options, sort_folder
-from sprzatacz.history import History, Record, undo
-from sprzatacz.photos import date_folder, exif_date
-from sprzatacz.plan import DUPLICATE, INSTALLER, apply_plan, make_plan
-from sprzatacz.rules import Rule, RuleError, make_rule, parse_rule
-from sprzatacz.settings import Settings
+from sweepit.__main__ import main as cli_main
+from sweepit.cleaner import Options, sort_folder
+from sweepit.history import History, Record, undo
+from sweepit.photos import date_folder, exif_date
+from sweepit.plan import DUPLICATE, INSTALLER, apply_plan, make_plan
+from sweepit.rules import Rule, RuleError, make_rule, parse_rule
+from sweepit.settings import Settings
 from tests.helpers import FakeTrash
 
 
@@ -287,7 +287,7 @@ class CliTest(Base):
         self.touch("faktura_1 (1).pdf", "a")
         self.touch("model.stl", root=desktop)
         history = History(self.base / "config" / "history.json")
-        with mock.patch("sprzatacz.history.History", return_value=history):
+        with mock.patch("sweepit.history.History", return_value=history):
             cli_main([str(self.root), str(desktop), "--duplicates", "--rule", "faktura*.pdf=Faktury",
                       "--rule", ".stl → Druk 3D"])
             self.assertEqual(self.tree(), {"Faktury/faktura_1.pdf"})
@@ -301,7 +301,7 @@ class CliTest(Base):
     def test_dry_run_changes_nothing(self) -> None:
         self.touch("faktura.pdf")
         before = self.tree()
-        with mock.patch("sprzatacz.history.History") as history:
+        with mock.patch("sweepit.history.History") as history:
             cli_main([str(self.root), "--dry-run", "--photos-by-date"])
         history.return_value.add.assert_not_called()
         self.assertEqual(self.tree(), before)
@@ -309,3 +309,35 @@ class CliTest(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LegacyFolderTest(unittest.TestCase):
+    """Dawna nazwa (Sprzątacz): ustawienia i dziennik przechodzą do folderu SweepIT."""
+
+    def setUp(self) -> None:
+        import shutil
+        import tempfile
+        self.base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.base, True)
+
+    def test_moves_old_folder(self) -> None:
+        from sweepit.settings import migrate_legacy
+        old, new = self.base / "Sprzatacz", self.base / "SweepIT"
+        old.mkdir()
+        (old / "history.json").write_text("[]", encoding="utf-8")
+        self.assertTrue(migrate_legacy(old, new))
+        self.assertFalse(old.exists())
+        self.assertEqual((new / "history.json").read_text(encoding="utf-8"), "[]")
+
+    def test_keeps_new_folder(self) -> None:
+        from sweepit.settings import migrate_legacy
+        old, new = self.base / "Sprzatacz", self.base / "SweepIT"
+        old.mkdir()
+        new.mkdir()
+        self.assertFalse(migrate_legacy(old, new))
+        self.assertTrue(old.exists())
+
+    def test_nothing_to_move(self) -> None:
+        from sweepit.settings import migrate_legacy
+        self.assertFalse(migrate_legacy(self.base / "Sprzatacz", self.base / "SweepIT"))
+        self.assertFalse((self.base / "SweepIT").exists())

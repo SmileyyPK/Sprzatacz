@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import sys
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
@@ -21,6 +22,9 @@ from .rules import Rule, RuleError, make_rule
 DAY_CHOICES = (7, 14, 30, 90)
 
 
+LEGACY_NAME = "Sprzatacz"  # dawna nazwa (Sprzątacz, do wersji 1.6): stąd przenosimy ustawienia i dziennik
+
+
 def config_dir() -> Path:
     if sys.platform == "win32":
         base = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
@@ -28,7 +32,23 @@ def config_dir() -> Path:
         base = Path.home() / "Library" / "Application Support"
     else:
         base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-    return base / APP_NAME
+    folder = base / APP_NAME
+    migrate_legacy(base / LEGACY_NAME, folder)
+    return folder
+
+
+def migrate_legacy(old: Path, new: Path) -> bool:
+    """Przenosi folder z dawną nazwą, jeśli nowego jeszcze nie ma. Zwraca True, gdy coś przeniesiono."""
+    if new.exists() or not old.is_dir():
+        return False
+    try:
+        old.rename(new)
+    except OSError:
+        try:
+            shutil.copytree(old, new)
+        except OSError:
+            return False
+    return True
 
 
 def default_folder() -> Path:
