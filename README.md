@@ -245,7 +245,7 @@ or `SweepIT-Windows.exe --dry-run`), and `--terminal` starts the terminal mode: 
 | Problem | Solution |
 |---|---|
 | "No access to the folder" (macOS) | **System Settings → Privacy & Security → Files and Folders** → enable SweepIT for Downloads / Desktop. |
-| It used to be called Sprzątacz | Version 1.7.0 renamed the app to SweepIT. On first start it moves your settings and the undo log from the old `Sprzatacz` folder to `SweepIT`. After an in-app update the file may still be called `Sprzatacz.app` / `Sprzatacz-Windows.exe`; you can rename it. |
+| It used to be called Sprzątacz | Version 1.7.0 renamed the app to SweepIT. On first start it moves your settings and the undo log from the old `Sprzatacz` folder to `SweepIT`. After an in-app update the file may still be called `Sprzatacz.app` / `Sprzatacz-Windows.exe`; you can rename it. Releases after 1.7.0 no longer include a copy under the old file name, so Sprzątacz itself won't find new versions: download SweepIT once from Releases. |
 | A file didn't go where I wanted | Check the order of the rules – the first match wins. Then click **Undo**. |
 | A photo went to the wrong month | Without an EXIF date (e.g. a screenshot, PNG, HEIC) the file's modification date counts. |
 | **Undo** is greyed out | The log is empty or **Watch in background** is on – turn watching off to undo. |
