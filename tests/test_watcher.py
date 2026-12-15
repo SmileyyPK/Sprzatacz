@@ -5,9 +5,9 @@ import time
 import unittest
 from pathlib import Path
 
-from sprzatacz.cleaner import Options
-from sprzatacz.rules import Rule
-from sprzatacz.watcher import BackgroundWatcher, watch
+from sweepit.cleaner import Options
+from sweepit.rules import Rule
+from sweepit.watcher import BackgroundWatcher, watch
 from tests.helpers import FakeTrash
 
 

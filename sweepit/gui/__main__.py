@@ -1,4 +1,4 @@
-"""python -m sprzatacz.gui [folder] — otwiera okno aplikacji."""
+"""python -m sweepit.gui [folder] — otwiera okno aplikacji."""
 
 import sys
 from pathlib import Path

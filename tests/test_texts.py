@@ -2,8 +2,8 @@ import os
 import unittest
 from pathlib import Path
 
-from sprzatacz.gui.texts import badge, display_path, files, human_size, plural, shorten
-from sprzatacz.i18n import set_language
+from sweepit.gui.texts import badge, display_path, files, human_size, plural, shorten
+from sweepit.i18n import set_language
 
 
 class TextsTest(unittest.TestCase):

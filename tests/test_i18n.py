@@ -4,10 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sprzatacz import i18n
-from sprzatacz.i18n import STRINGS, category_label, get_language, set_language, t, tn
-from sprzatacz.rules import RuleError, make_rule
-from sprzatacz.settings import Settings
+from sweepit import i18n
+from sweepit.i18n import STRINGS, category_label, get_language, set_language, t, tn
+from sweepit.rules import RuleError, make_rule
+from sweepit.settings import Settings
 
 
 def fields(text: str) -> set:

@@ -8,8 +8,8 @@ import unittest
 import urllib.error
 from unittest import mock
 
-from sprzatacz import updates
-from sprzatacz.i18n import set_language
+from sweepit import updates
+from sweepit.i18n import set_language
 
 
 def fake_opener(payload=None, error=None):

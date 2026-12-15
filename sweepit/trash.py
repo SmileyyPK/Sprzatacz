@@ -1,6 +1,6 @@
 """Kosz systemowy zamiast trwałego kasowania (biblioteka send2trash).
 
-Pliki usunięte przez Sprzątacza da się odzyskać z Kosza (macOS) albo Kosza systemu Windows.
+Pliki usunięte przez SweepIT da się odzyskać z Kosza (macOS) albo Kosza systemu Windows.
 Testy podmieniają `_send2trash`, żeby nie zaśmiecać prawdziwego kosza.
 """
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from send2trash import send2trash as _send2trash
 
-log = logging.getLogger("sprzatacz")
+log = logging.getLogger("sweepit")
 
 
 def move_to_trash(path: Path) -> None:

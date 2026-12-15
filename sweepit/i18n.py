@@ -105,10 +105,10 @@ STRINGS: dict[str, dict[str, Entry]] = {
         "cli.in_trash": "{n} files are in the Trash — restore them from there if you need them.",
         "cli.no_folder": "Folder doesn't exist: {path}",
         "cli.preview": "Preview: {moves} to move, {removals} to the Trash.",
-        "cli.done": "Done: moved {moved}, {removed} to the Trash. Undo: python -m sprzatacz --undo",
+        "cli.done": "Done: moved {moved}, {removed} to the Trash. Undo: python -m sweepit --undo",
 
-        # --- terminal mode of the downloaded app (Sprzatacz --terminal) ---
-        "term.title": "  🧹 Sprzątacz – tidy up your Downloads folder",
+        # --- terminal mode of the downloaded app (SweepIT --terminal) ---
+        "term.title": "  🧹 SweepIT – tidy up your Downloads folder",
         "term.folder_prompt": "\nFolder to clean [Enter = {default}]: ",
         "term.days_prompt": "After how many days should old installers go to the Trash? [Enter = 30]: ",
         "term.preview": "\nPreview – nothing is changed yet:\n",
@@ -116,7 +116,7 @@ STRINGS: dict[str, dict[str, Entry]] = {
         "term.nothing": "\nNothing to do – the folder is already tidy ✨",
         "term.summary": "\nTo move: {moves}, to the Trash: {removals}",
         "term.ask_clean": "Clean up now? [y/N]: ",
-        "term.done": "\nDone! ✅  Undo: the “Undo” button in the window or `Sprzatacz --undo`.",
+        "term.done": "\nDone! ✅  Undo: the “Undo” button in the window or `SweepIT --undo`.",
         "term.cancelled": "Cancelled – nothing was changed.",
         "term.ask_watch": "\nKeep the folder tidy in the background while this window is open? [y/N]: ",
         "term.watching": "Running in the background. Close the window or press Ctrl+C to stop.",
@@ -124,7 +124,7 @@ STRINGS: dict[str, dict[str, Entry]] = {
 
         # --- window ---
         "app.tagline": "NOTHING DISAPPEARS WITHOUT YOUR CONSENT",
-        "app.rules_title": "Sprzątacz · rules",
+        "app.rules_title": "SweepIT · rules",
         "update.available": "New version {version} is ready",
         "update.later": "Later",
         "update.download": "Download",
@@ -316,9 +316,9 @@ STRINGS: dict[str, dict[str, Entry]] = {
         "cli.in_trash": "{n} plików jest w koszu — przywróć je z kosza, jeśli ich potrzebujesz.",
         "cli.no_folder": "Folder nie istnieje: {path}",
         "cli.preview": "Podgląd: do przeniesienia {moves}, do kosza {removals}.",
-        "cli.done": "Gotowe: przeniesiono {moved}, do kosza {removed}. Cofnięcie: python -m sprzatacz --undo",
+        "cli.done": "Gotowe: przeniesiono {moved}, do kosza {removed}. Cofnięcie: python -m sweepit --undo",
 
-        "term.title": "  🧹 Sprzątacz – porządek w folderze Pobrane",
+        "term.title": "  🧹 SweepIT – porządek w folderze Pobrane",
         "term.folder_prompt": "\nFolder do sprzątania [Enter = {default}]: ",
         "term.days_prompt": "Po ilu dniach wyrzucać stare instalatory do kosza? [Enter = 30]: ",
         "term.preview": "\nPodgląd – na razie niczego nie zmieniam:\n",
@@ -326,14 +326,14 @@ STRINGS: dict[str, dict[str, Entry]] = {
         "term.nothing": "\nNic do zrobienia – folder jest już w porządku ✨",
         "term.summary": "\nDo przeniesienia: {moves}, do kosza: {removals}",
         "term.ask_clean": "Posprzątać teraz? [t/N]: ",
-        "term.done": "\nGotowe! ✅  Cofnięcie: przycisk „Cofnij” w oknie albo `Sprzatacz --undo`.",
+        "term.done": "\nGotowe! ✅  Cofnięcie: przycisk „Cofnij” w oknie albo `SweepIT --undo`.",
         "term.cancelled": "Anulowano – nic nie zostało zmienione.",
         "term.ask_watch": "\nPilnować porządku w tle, dopóki to okno jest otwarte? [t/N]: ",
         "term.watching": "Działam w tle. Zamknij okno albo wciśnij Ctrl+C, żeby zakończyć.",
         "term.press_enter": "\nWciśnij Enter, żeby zamknąć…",
 
         "app.tagline": "NIC NIE ZNIKA BEZ TWOJEJ ZGODY",
-        "app.rules_title": "Sprzątacz · reguły",
+        "app.rules_title": "SweepIT · reguły",
         "update.available": "Nowa wersja {version} jest gotowa",
         "update.later": "Później",
         "update.download": "Pobierz",

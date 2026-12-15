@@ -12,7 +12,7 @@ class FakeTrash:
         self.folder = folder
         self.folder.mkdir(parents=True, exist_ok=True)
         self.items: list[Path] = []
-        self._patch = mock.patch("sprzatacz.trash._send2trash", self._trash)
+        self._patch = mock.patch("sweepit.trash._send2trash", self._trash)
 
     def _trash(self, path: str) -> None:
         source = Path(path)

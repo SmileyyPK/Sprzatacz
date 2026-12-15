@@ -1,6 +1,6 @@
-"""Okno aplikacji Sprzątacz (customtkinter).
+"""Okno aplikacji SweepIT (customtkinter).
 
-Uruchamianie ze źródeł:  python -m sprzatacz.gui [folder]
+Uruchamianie ze źródeł:  python -m sweepit.gui [folder]
 customtkinter wczytujemy dopiero w run(), żeby sam import pakietu był lekki.
 """
 

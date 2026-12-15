@@ -1,7 +1,7 @@
 """Ustawienia okna w pliku JSON: foldery, instalatory, duplikaty, zdjęcia według daty, reguły, język.
 
-macOS:   ~/Library/Application Support/Sprzatacz/settings.json
-Windows: %APPDATA%\\Sprzatacz\\settings.json
+macOS:   ~/Library/Application Support/SweepIT/settings.json
+Windows: %APPDATA%\\SweepIT\\settings.json
 """
 
 from __future__ import annotations

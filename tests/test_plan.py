@@ -6,8 +6,8 @@ import time
 import unittest
 from pathlib import Path
 
-from sprzatacz.cleaner import old_installers, remove_old_installers, sort_folder
-from sprzatacz.plan import apply_plan, make_plan
+from sweepit.cleaner import old_installers, remove_old_installers, sort_folder
+from sweepit.plan import apply_plan, make_plan
 from tests.helpers import FakeTrash
 
 

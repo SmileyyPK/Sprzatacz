@@ -1,6 +1,6 @@
 """Teksty okna: odmiana liczebników, rozmiary plików, skracanie nazw i ścieżek.
 
-Same napisy (po angielsku i po polsku) są w sprzatacz/i18n.py.
+Same napisy (po angielsku i po polsku) są w sweepit/i18n.py.
 
 Bez tkintera — łatwo to przetestować.
 """

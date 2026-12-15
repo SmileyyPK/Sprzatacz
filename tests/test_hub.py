@@ -2,7 +2,7 @@
 
 import unittest
 
-from sprzatacz.hub import parse
+from sweepit.hub import parse
 
 
 class HubArgsTest(unittest.TestCase):
@@ -44,19 +44,19 @@ class StartTest(unittest.TestCase):
         from pathlib import Path
         from unittest import mock
 
-        from sprzatacz import i18n
+        from sweepit import i18n
 
         self.tmp = tempfile.TemporaryDirectory()
         self.folder = Path(self.tmp.name)
-        patcher = mock.patch("sprzatacz.settings.config_dir", lambda: self.folder)
+        patcher = mock.patch("sweepit.settings.config_dir", lambda: self.folder)
         patcher.start()
         self.addCleanup(patcher.stop)
         self.addCleanup(i18n.set_language, "en")
         self.addCleanup(self.tmp.cleanup)
 
     def test_language_is_saved(self):
-        from sprzatacz.gui import apply_hub_args
-        from sprzatacz.settings import Settings
+        from sweepit.gui import apply_hub_args
+        from sweepit.settings import Settings
 
         hub = apply_hub_args(["--language", "pl", "--dry-run"])
         self.assertEqual(Settings.load().language, "pl")
@@ -66,9 +66,9 @@ class StartTest(unittest.TestCase):
     def test_settings_opens_the_window_not_the_cleanup(self):
         from unittest import mock
 
-        from sprzatacz import __main__ as entry
+        from sweepit import __main__ as entry
 
-        with mock.patch("sprzatacz.gui.run") as run, mock.patch.object(entry, "make_plan", create=True) as plan:
+        with mock.patch("sweepit.gui.run") as run, mock.patch.object(entry, "make_plan", create=True) as plan:
             entry.main(["--settings"])
         run.assert_called_once_with(open_settings=True)
         plan.assert_not_called()
@@ -76,12 +76,12 @@ class StartTest(unittest.TestCase):
     def test_terminal_mode_still_works(self):
         from unittest import mock
 
-        from sprzatacz import __main__ as entry
+        from sweepit import __main__ as entry
 
         downloads = self.folder / "Downloads"
         downloads.mkdir()
         (downloads / "photo.jpg").write_bytes(b"x")
-        with mock.patch("sprzatacz.gui.run") as run:
+        with mock.patch("sweepit.gui.run") as run:
             entry.main([str(downloads), "--dry-run", "--language", "pl"])
         run.assert_not_called()
         self.assertTrue((downloads / "photo.jpg").exists())

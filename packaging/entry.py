@@ -1,8 +1,8 @@
 """Punkt startowy wersji do pobrania (PyInstaller).
 
 Bez argumentów (dwuklik) otwiera okno aplikacji: podgląd zmian, zgoda i dopiero wtedy sprzątanie.
-Z argumentami działa jak `python -m sprzatacz ...` (np. `Sprzatacz --dry-run`).
-`Sprzatacz --terminal` uruchamia dawny tryb w terminalu: podgląd i pytanie o zgodę,
+Z argumentami działa jak `python -m sweepit ...` (np. `SweepIT --dry-run`).
+`SweepIT --terminal` uruchamia dawny tryb w terminalu: podgląd i pytanie o zgodę,
 żeby nic nie zostało przeniesione ani usunięte przez przypadek.
 """
 import logging
@@ -42,10 +42,10 @@ def ask(prompt: str) -> str:
 def interactive() -> None:
     from dataclasses import replace
 
-    from sprzatacz.history import History, Record
-    from sprzatacz.i18n import set_language, t
-    from sprzatacz.plan import apply_plan, make_plan
-    from sprzatacz.settings import Settings
+    from sweepit.history import History, Record
+    from sweepit.i18n import set_language, t
+    from sweepit.plan import apply_plan, make_plan
+    from sweepit.settings import Settings
 
     logging.basicConfig(level=logging.INFO, format="   %(message)s", stream=sys.stdout)
     settings = Settings.load()  # reguły, duplikaty, zdjęcia według daty i język jak w oknie aplikacji
@@ -81,7 +81,7 @@ def interactive() -> None:
             print(t("term.cancelled"))
 
     if ask(t("term.ask_watch")).lower() in YES:
-        from sprzatacz.watcher import watch
+        from sweepit.watcher import watch
 
         print(t("term.watching"))
         watch(root, options)
@@ -96,16 +96,16 @@ def smoke_test() -> None:
         import customtkinter
         from watchdog.observers import Observer
 
-        import sprzatacz.gui.app  # noqa: F401
-        import sprzatacz.watcher  # noqa: F401
-        import sprzatacz.updates  # noqa: F401
+        import sweepit.gui.app  # noqa: F401
+        import sweepit.watcher  # noqa: F401
+        import sweepit.updates  # noqa: F401
         from send2trash import send2trash  # noqa: F401  # kosz zamiast trwałego kasowania
         import certifi
 
         if not os.path.exists(certifi.where()):
             raise RuntimeError("Brak certyfikatów certifi (sprawdzanie aktualizacji)")
-        from sprzatacz.gui.style import ASSETS
-        from sprzatacz.gui.tk_fonts import FONT_DIR, load_fonts
+        from sweepit.gui.style import ASSETS
+        from sweepit.gui.tk_fonts import FONT_DIR, load_fonts
 
         fonts = sorted(FONT_DIR.glob("*.ttf"))
         missing = [name for name in ("icon-32.png", "icon-64.png", "icon.ico") if not (ASSETS / name).is_file()]
@@ -126,7 +126,7 @@ args = [arg for arg in sys.argv[1:] if not arg.startswith("-psn_")]
 if os.environ.get("SMOKE_TEST"):
     smoke_test()
 
-from sprzatacz.gui import apply_hub_args  # noqa: E402
+from sweepit.gui import apply_hub_args  # noqa: E402
 
 hub = apply_hub_args(args)  # SmileyyHub: --language zapisany, --settings otwiera okno
 args = hub.rest
@@ -137,16 +137,16 @@ if "--terminal" in args:
         interactive()
     except KeyboardInterrupt:
         pass
-    from sprzatacz.i18n import t
+    from sweepit.i18n import t
 
     ask(t("term.press_enter"))
 elif args and not hub.settings:
     ensure_console()
-    from sprzatacz.__main__ import main
+    from sweepit.__main__ import main
 
     sys.argv = [sys.argv[0], *args]
     main()
 else:
-    from sprzatacz.gui import run
+    from sweepit.gui import run
 
     run(open_settings=hub.settings)

@@ -21,7 +21,7 @@ from .duplicates import DuplicateFinder, same_content
 from .i18n import t
 from .trash import move_to_trash
 
-log = logging.getLogger("sprzatacz")
+log = logging.getLogger("sweepit")
 
 # Kolejność kategorii w podsumowaniu (jak w categories.py, „Nieznane” na końcu).
 CATEGORY_ORDER = [*CATEGORIES, UNKNOWN]

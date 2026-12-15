@@ -1,4 +1,4 @@
-"""Uruchamianie: python -m sprzatacz [foldery…] [opcje]"""
+"""Uruchamianie: python -m sweepit [foldery…] [opcje]"""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def rule_arg(text: str):
 
 def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog="sprzatacz",
+        prog="sweepit",
         description=t("cli.description"),
     )
     parser.add_argument(

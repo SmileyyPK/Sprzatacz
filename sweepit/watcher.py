@@ -22,7 +22,7 @@ from .plan import Plan, apply_plan, make_plan
 if TYPE_CHECKING:
     from .history import History
 
-log = logging.getLogger("sprzatacz")
+log = logging.getLogger("sweepit")
 
 
 def wait_until_stable(path: Path, checks: int = 3, interval: float = 1.0) -> bool:
@@ -161,7 +161,7 @@ class BackgroundWatcher:
         self.history = history
         self.error: Optional[BaseException] = None
         self._stop = threading.Event()
-        self._thread = threading.Thread(target=self._run, name="sprzatacz-watch", daemon=True)
+        self._thread = threading.Thread(target=self._run, name="sweepit-watch", daemon=True)
 
     def _run(self) -> None:
         try:

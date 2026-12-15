@@ -4,8 +4,8 @@ import time
 import unittest
 from pathlib import Path
 
-from sprzatacz.categories import category_for
-from sprzatacz.cleaner import remove_old_installers, sort_folder, unique_destination
+from sweepit.categories import category_for
+from sweepit.cleaner import remove_old_installers, sort_folder, unique_destination
 from tests.helpers import FakeTrash
 
 

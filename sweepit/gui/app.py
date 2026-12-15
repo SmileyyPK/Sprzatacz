@@ -41,7 +41,7 @@ MAX_ROWS = 150  # dłuższej listy nie rysujemy w całości — podsumowanie i t
 NAME_LIMIT = 54
 UPDATE_EVERY_MS = 24 * 60 * 60 * 1000  # przy pilnowaniu w tle okno bywa otwarte całymi dniami
 
-log = logging.getLogger("sprzatacz")
+log = logging.getLogger("sweepit")
 
 
 class _QueueLogHandler(logging.Handler):
@@ -72,7 +72,7 @@ class ConfirmDialog(ctk.CTkToplevel):
         super().__init__(parent, fg_color=st.BG)
         self.result = False
         self.withdraw()
-        self.title("Sprzątacz")
+        self.title("SweepIT")
         self.resizable(False, False)
         self.transient(parent)
         st.prepare_window(self)
@@ -276,7 +276,7 @@ class App(ctk.CTk):
         super().__init__(fg_color=st.BG)
         st.init_scaling(self)
         st.prepare_window(self)
-        self.title("Sprzątacz")
+        self.title("SweepIT")
         self.geometry("780x860")
         self.minsize(680, 720)
         if not getattr(sys, "frozen", False) and IS_MAC:
@@ -349,7 +349,7 @@ class App(ctk.CTk):
         tk.Label(head, image=self._icon, bg=st.BG, bd=0).pack(side="left")
         title = tk.Frame(head, bg=st.BG)
         title.pack(side="left", padx=(12, 0))
-        st.label(title, "Sprzątacz", 24, st.TEXT, bold=True).pack(side="left")
+        st.label(title, "SweepIT", 24, st.TEXT, bold=True).pack(side="left")
         st.label(title, ".", 24, st.RED, bold=True).pack(side="left")
         st.label(head, t("app.tagline"), 11, st.DIM, mono_font=True).pack(side="right")
 
@@ -816,7 +816,7 @@ class App(ctk.CTk):
                 return
             self.events.put(("done", outcome))
 
-        self.worker = threading.Thread(target=work, name="sprzatacz-clean", daemon=True)
+        self.worker = threading.Thread(target=work, name="sweepit-clean", daemon=True)
         self.worker.start()
 
     def _finish_cleaning(self, outcome, error: Optional[BaseException] = None) -> None:
@@ -941,7 +941,7 @@ class App(ctk.CTk):
                 return
             self.events.put(("done", outcome))
 
-        self.worker = threading.Thread(target=work, name="sprzatacz-undo", daemon=True)
+        self.worker = threading.Thread(target=work, name="sweepit-undo", daemon=True)
         self.worker.start()
 
     def _show_undo_result(self, outcome: UndoOutcome) -> None:

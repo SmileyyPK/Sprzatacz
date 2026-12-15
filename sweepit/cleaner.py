@@ -15,7 +15,7 @@ from .photos import date_folder
 from .rules import Rule, first_match
 from .trash import move_to_trash
 
-log = logging.getLogger("sprzatacz")
+log = logging.getLogger("sweepit")
 
 PHOTOS = "Zdjecia"
 

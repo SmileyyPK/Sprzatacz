@@ -1,6 +1,6 @@
 """Dziennik sprzątań: dokąd trafił każdy plik — żeby dało się cofnąć całe sprzątanie.
 
-Każde sprzątanie (przycisk „Posprzątaj” albo `python -m sprzatacz`) zapisuje wpis:
+Każde sprzątanie (przycisk „Posprzątaj” albo `python -m sweepit`) zapisuje wpis:
 skąd → dokąd przeniesiono pliki, co trafiło do kosza i jakie foldery powstały.
 „Cofnij” przenosi pliki z powrotem i usuwa puste foldery, które sprzątanie utworzyło.
 Plików z kosza nie wyciągam — system nie daje do tego wspólnego sposobu; dziennik mówi, ile ich jest.
