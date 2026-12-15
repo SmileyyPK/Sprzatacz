@@ -75,7 +75,7 @@ Polish is one click away in **02 Rules → Language**.
 | 👀 | **Background mode** | The **Watch in background** switch reacts to every new file in all folders and applies the same rules. |
 | ⏳ | **Patient with downloads** | Skips `.crdownload`, `.part` and similar, and waits until a file stops growing. |
 | 🧪 | **Preview first** | The window shows what will be moved and what goes to the Trash, and asks for consent. The terminal has `--dry-run`. |
-| 🔔 | **Update notice** | Checks GitHub for a new version at startup. Click the version number in the footer to check right away. |
+| 🔔 | **Update notice** | Checks GitHub for a new version at startup. **Update now** downloads it, checks it, replaces the app and opens it again. Click the version number in the footer to check right away. |
 | 🌐 | **English or Polish** | English by default; switch to Polski in **02 Rules → Language**. The window changes immediately and remembers the choice. |
 | 🌑 | **Black-and-red look** | Same as [smileyypk.github.io](https://smileyypk.github.io). |
 
@@ -288,6 +288,7 @@ sprzatacz/
 ├── settings.py     // window settings (JSON), including the language
 ├── watcher.py      // background mode (watchdog)
 ├── updates.py      // update check (GitHub Releases)
+├── selfupdate.py   // one-click update: verified download, swap after quitting, restart
 ├── gui/            // the app window (customtkinter)
 └── assets/         // Space Grotesk and JetBrains Mono fonts (OFL), icons
 ```
